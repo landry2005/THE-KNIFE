@@ -5,6 +5,8 @@ import theknife.model.Ristorante;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Data Access Object per la tabella 'ristoranti'.
@@ -15,6 +17,7 @@ import java.util.List;
  * @author Fotso Alex Castany - 762919 - VA
  */
 public class RistoranteDAO {
+    private static final Logger LOG = Logger.getLogger(RistoranteDAO.class.getName());
 
     /**
      * Salva un nuovo ristorante nel database.
@@ -55,18 +58,13 @@ public class RistoranteDAO {
         } catch (SQLException e) {
 
             if ("23505".equals(e.getSQLState())) {
-                System.err.println(
-                        "Errore: Ristorante già esistente nel database."
-                );
+                LOG.log(Level.WARNING, "Errore: Ristorante già esistente nel database.");
             } else {
-                System.err.println(
-                        "Errore SQL durante il salvataggio del ristorante: "
-                                + e.getMessage()
-                );
+                LOG.log(Level.SEVERE, "Errore SQL durante il salvataggio del ristorante", e);
+            }
+             return false;
             }
 
-            return false;
-        }
     }
 
     /**
@@ -92,10 +90,7 @@ public class RistoranteDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println(
-                    "Errore SQL ricerca ristorante per ID: "
-                            + e.getMessage()
-            );
+           LOG.log(Level.SEVERE, "Errore SQL ricerca ristorante per ID", e);
         }
 
         return null;
@@ -147,10 +142,7 @@ public class RistoranteDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println(
-                    "Errore SQL ricerca per città: "
-                            + e.getMessage()
-            );
+          LOG.log(Level.SEVERE, "Errore SQL ricerca per città", e);
         }
 
         return lista;
@@ -182,10 +174,7 @@ public class RistoranteDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println(
-                    "Errore SQL ricerca ristoranti per gestore: "
-                            + e.getMessage()
-            );
+          LOG.log(Level.SEVERE, "Errore SQL ricerca ristoranti per gestore", e);
         }
 
         return lista;
@@ -285,10 +274,7 @@ public class RistoranteDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println(
-                    "Errore SQL durante la ricerca avanzata: "
-                            + e.getMessage()
-            );
+          LOG.log(Level.SEVERE, "Errore SQL durante la ricerca avanzata", e);
         }
 
         return risultati;

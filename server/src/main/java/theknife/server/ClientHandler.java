@@ -18,13 +18,17 @@ import java.net.Socket;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * @author Scafidi Michaela - 760101 - VA
  * @author Wafo Tene Wilfried Landry - 763687 - VA
  * @author Fotso Alex Castany - 762919 - VA
  */
+
 public class ClientHandler implements Runnable {
+    private static final Logger LOG = Logger.getLogger(ClientHandler.class.getName());
 
     private final Socket socket;
     private final GestoreUtenti gestoreUtenti;
@@ -536,10 +540,10 @@ public class ClientHandler implements Runnable {
         } catch (IOException
                  | ClassNotFoundException e) {
 
-            System.err.println(
-                "Errore nella gestione del client: "
-                + e.getMessage()
-            );
+            LOG.log(Level.SEVERE, "Errore nella gestione del client", e);
+        } catch (RuntimeException e) {
+         LOG.log(Level.SEVERE, "Errore imprevisto durante la gestione della richiesta", e);
+
 
         } finally {
 
@@ -548,10 +552,7 @@ public class ClientHandler implements Runnable {
 
             } catch (IOException e) {
 
-                System.err.println(
-                    "Errore nella chiusura del socket: "
-                    + e.getMessage()
-                );
+              LOG.log(Level.SEVERE, "Errore nella chiusura del socket", e);
             }
         }
     }

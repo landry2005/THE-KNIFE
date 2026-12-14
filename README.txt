@@ -23,16 +23,19 @@ b) Eseguire lo script SQL presente nella cartella:
    Questo creerà le tabelle (utenti, ristoranti, recensioni, 
    preferiti) e tutti i vincoli necessari.
 
-c) Creare un file chiamato "db.properties.env" nella cartella 
-   principale del progetto (la stessa dove si trova il pom.xml).
-   Inserire all'interno le credenziali del proprio PostgreSQL:
-   
+c) Creare un file chiamato "db.properties.env" nella cartella principale
+   del progetto (la stessa dove si trova il pom.xml), se si vuole evitare
+   di inserire le credenziali ad ogni avvio. Inserire all'interno:
+
    db.host=localhost
    db.port=5432
    db.name=theknifedb
    db.user=postgres
    db.password=latuapassword
 
+   Con Maven il comando va lanciato da questa cartella.
+   Con i file .jar, il file va copiato nella cartella bin/.
+   In alternativa, il server chiede le credenziali all'avvio.
 
 3. AVVIO DELL'APPLICAZIONE
 ------------------------------------------------------------------
@@ -41,6 +44,9 @@ separato di Server e Client su due terminali diversi.
 
 METODO A: AVVIO TRAMITE FILE JAR (Consigliato)
 I file eseguibili .jar si trovano nella cartella "bin/".
+Attenzione: se si usa db.properties.env con i file .jar, il file deve
+trovarsi nella cartella bin/. Altrimenti il server chiede le credenziali
+all'avvio.
 
 A1) Avvio del Server:
     Aprire un terminale, posizionarsi nella cartella "bin/" ed eseguire:

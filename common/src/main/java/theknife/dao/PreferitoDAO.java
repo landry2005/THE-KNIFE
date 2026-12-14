@@ -5,6 +5,8 @@ import theknife.model.Ristorante;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Data Access Object per la tabella 'preferiti'.
@@ -16,6 +18,7 @@ import java.util.List;
  */
 
 public class PreferitoDAO {
+    private static final Logger LOG = Logger.getLogger(PreferitoDAO.class.getName());
     /**
      * Aggiunge un ristorante ai preferiti di un utente
      */
@@ -27,7 +30,7 @@ public class PreferitoDAO {
             pstmt.setInt(2, idRistorante);
             return pstmt.executeUpdate() > 0;
         } catch (SQLException e) {
-                System.err.println("Errore SQL aggiungi preferito: " + e.getMessage());
+             LOG.log(Level.SEVERE, "Errore SQL aggiungi preferito", e);
                 return false;
             }
         }
@@ -43,7 +46,7 @@ public class PreferitoDAO {
             pstmt.setInt(2, idRistorante);
             return pstmt.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.err.println("Errore SQL rimuovi preferito: " + e.getMessage());
+           LOG.log(Level.SEVERE, "Errore SQL rimuovi preferito", e);
             return false;
         }
     }
@@ -61,7 +64,7 @@ public class PreferitoDAO {
                 return rs.next();
             }
         } catch (SQLException e) {
-            System.err.println("Errore SQL verifica preferito: " + e.getMessage());
+           LOG.log(Level.SEVERE, "Errore SQL verifica preferito", e);
         }
         return false;
     }
@@ -88,7 +91,7 @@ public class PreferitoDAO {
                 }
             }
         } catch (SQLException e) {
-            System.err.println("Errore SQL get preferiti: " + e.getMessage());
+           LOG.log(Level.SEVERE, "Errore SQL get preferiti", e);
         }
         return lista;
     }
