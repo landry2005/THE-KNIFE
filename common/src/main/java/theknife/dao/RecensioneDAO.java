@@ -6,6 +6,8 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDateTime;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 
 /**
@@ -18,6 +20,7 @@ import java.time.LocalDateTime;
 */
 
 public class RecensioneDAO {
+        private static final Logger LOG = Logger.getLogger(RecensioneDAO.class.getName());
 
     /**
      * Salva nuova recensione nel db
@@ -40,9 +43,9 @@ public class RecensioneDAO {
         } catch (SQLException e) {
             //Vincolo UNIQUE violato (l'utente ha già recensito questo ristorante
             if ("23505".equals(e.getSQLState())) {
-                System.err.println("Errore: Recensione già esistente nel database.");
+                LOG.log(Level.WARNING, "Errore: Recensione già esistente nel database.");
             } else {
-                System.err.println("Errore SQL durante il salvataggio della recensione: " + e.getMessage());
+                LOG.log(Level.SEVERE, "Errore SQL durante il salvataggio della recensione", e);
             }
             return false;
         }
@@ -64,7 +67,7 @@ public class RecensioneDAO {
                 return rs.next(); // Se c'è almeno una riga, l'utente ha già recensito il ristorante
             }
         } catch (SQLException e) {
-            System.err.println("Errore SQL durante la verifica della recensione: " + e.getMessage());
+            LOG.log(Level.SEVERE, "Errore SQL durante la verifica della recensione", e  );
         }
         return false;
     }
@@ -85,7 +88,7 @@ public class RecensioneDAO {
                 }
             }
         } catch (SQLException e) {
-            System.err.println("Errore SQL durante il recupero delle recensioni: " + e.getMessage());
+            LOG.log(Level.SEVERE, "Errore SQL durante il recupero delle recensioni", e);
         }
         return lista;
     }
@@ -106,7 +109,7 @@ public class RecensioneDAO {
                 }
             }
         } catch (SQLException e) {
-            System.err.println("Errore SQL durante il recupero delle recensioni: " + e.getMessage());
+            LOG.log(Level.SEVERE, "Errore SQL durante il recupero delle recensioni", e);
         }
         return lista;
     }
@@ -128,7 +131,7 @@ public class RecensioneDAO {
             return pstmt.executeUpdate() > 0;
             
         } catch (SQLException e) {
-            System.err.println("Errore SQL durante la modifica della recensione: " + e.getMessage());
+            LOG.log(Level.SEVERE, "Errore SQL durante la modifica della recensione", e);
             return false;
         }
     }
@@ -148,7 +151,7 @@ public class RecensioneDAO {
             return pstmt.executeUpdate() > 0;
             
         } catch (SQLException e) {
-            System.err.println("Errore SQL durante l'eliminazione della recensione: " + e.getMessage());
+           LOG.log(Level.SEVERE, "Errore SQL durante l'eliminazione della recensione", e);
             return false;
         }
     }
@@ -169,7 +172,7 @@ public class RecensioneDAO {
             return pstmt.executeUpdate() > 0;
             
         } catch (SQLException e) {
-            System.err.println("Errore SQL durante l'aggiunta della risposta alla recensione: " + e.getMessage());
+            LOG.log(Level.SEVERE, "Errore SQL durante l'aggiunta della risposta alla recensione", e);
             return false;
         }
     }

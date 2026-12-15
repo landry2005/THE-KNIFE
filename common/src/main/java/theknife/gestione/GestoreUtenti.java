@@ -70,8 +70,7 @@ public class GestoreUtenti {
     public boolean verificaRispostaSicurezza(String username, String risposta) {
         Utente utente = cercaUtente(username);
         if (utente != null && utente.getRispostaSicurezza() != null) {
-            String rispostaHash = PasswordUtil.cifraPassword(risposta.toLowerCase().trim());
-            return rispostaHash.equals(utente.getRispostaSicurezza());
+          return PasswordUtil.verificaPassword(risposta.toLowerCase().trim(), utente.getRispostaSicurezza());
         }
         return false;
     }

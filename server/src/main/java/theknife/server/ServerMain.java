@@ -6,6 +6,8 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Scanner;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Punto di ingresso del server TheKnife. Al lancio permette di
@@ -23,6 +25,7 @@ import java.util.Scanner;
 
 public class ServerMain {
 
+    private static final Logger LOG = Logger.getLogger(ServerMain.class.getName());
     private static final int PORT = 5000;
 
     public static void main(String[] args) {
@@ -52,9 +55,7 @@ thread.start();
             }
 
         } catch (IOException e) {
-            System.err.println(
-                "Errore del server: " + e.getMessage()
-            );
+            LOG.log(Level.SEVERE, "Errore del server", e);  
         }
     }
 

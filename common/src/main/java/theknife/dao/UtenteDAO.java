@@ -5,6 +5,8 @@ import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 
 /**
@@ -16,6 +18,7 @@ import java.util.List;
  * @author Fotso Alex Castany - 762919 - VA
  */
 public class UtenteDAO {
+        private static final Logger LOG = Logger.getLogger(UtenteDAO.class.getName());
 
     /**
      * Salva un nuovo utente nel database.
@@ -48,14 +51,14 @@ public class UtenteDAO {
             
             int righeInserite = pstmt.executeUpdate();
             return righeInserite > 0;
-        } catch (SQLException e) {
+                } catch (SQLException e) {
             //Se l'username è duplicato, PostgreSQL lancia un errore di violazione di vincolo UNIQUE
             if(e.getSQLState().equals("23505")) {
-                System.err.println("Errore: Username già esistente.");
+                LOG.warning("Errore: Username già esistente.");
                 return false;
-            } 
+            }
+            LOG.log(Level.SEVERE, "Errore SQL durante l'inserimento dell'utente", e);
         }
-        System.err.println("Errore SQL durante l'inserimento dell'utente.");
         return false;
     }
 
@@ -94,7 +97,7 @@ public class UtenteDAO {
             }
             
         } catch (SQLException e) {
-            System.err.println("Errore SQL durante la ricerca dell'utente: " + e.getMessage());
+            LOG.log(Level.SEVERE, "Errore SQL durante la ricerca dell'utente", e);
         }
         
         return null; // Utente non trovato
@@ -111,7 +114,7 @@ public class UtenteDAO {
             pstmt.setString(2, username);
             return pstmt.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.err.println("Errore SQL durante l'aggiornamento della password: " + e.getMessage());
+            LOG.log(Level.SEVERE, "Errore SQL durante l'aggiornamento della password", e);
             return false;
         }
     }
@@ -127,7 +130,7 @@ public class UtenteDAO {
             pstmt.setString(2, username);
             return pstmt.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.err.println("Errore SQL durante l'aggiornamento del ruolo: " + e.getMessage());
+            LOG.log(Level.SEVERE, "Errore SQL durante l'aggiornamento del ruolo", e);
             return false;
         }
     }
@@ -142,7 +145,7 @@ public class UtenteDAO {
             pstmt.setString(1, username);
             return pstmt.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.err.println("Errore SQL durante l'eliminazione dell'utente: " + e.getMessage());
+            LOG.log(Level.SEVERE, "Errore SQL durante l'eliminazione dell'utente", e);
             return false;
         }
     }
@@ -158,7 +161,7 @@ public class UtenteDAO {
             pstmt.setString(3, username);
             return pstmt.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.err.println("Errore SQL durante l'aggiornamento della sicurezza: " + e.getMessage());
+            LOG.log(Level.SEVERE, "Errore SQL durante l'aggiornamento della sicurezza", e);
             return false;
         }
     }
@@ -189,7 +192,7 @@ public class UtenteDAO {
                                       dataNascita, cittaDomicilio, domanda, risposta));
             }
         } catch (SQLException e) {
-            System.err.println("Errore SQL durante il recupero degli utenti: " + e.getMessage());
+            LOG.log(Level.SEVERE, "Errore SQL durante il recupero degli utenti", e);
         }
         return lista;
     }

@@ -89,5 +89,5 @@ GROUP BY r.id, r.nome;
 
 -- Inserimento utenti di test predefiniti (Password: 1234)
 INSERT INTO utenti (nome, cognome, username, password_hash, ruolo, citta_domicilio, domanda_sicurezza, risposta_sicurezza) VALUES
-('Mario', 'Verdi', 'mv12', '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c2d53b', 'cliente', 'Busto Arsizio', 'Cibo preferito?', 'pizza'),
-('Sabrina', 'Sasso', 'sabri', '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c2d53b', 'ristoratore', 'Varese', 'Cibo preferito?', 'sushi');
+('Mario', 'Verdi', 'mv12', '65536:RT1QYDUidxbv1TEstJ/prg==:YfMm7yak1t58K2f2OMEcrGxQWUwYX2vxp89WRCKWIFI=', 'cliente', 'Busto Arsizio', 'Cibo preferito?', '65536:37ygdkSz9M6nvCElWMWQRA==:ZlmPkbTujE37x2x8qFNlx24+IvRronTGc3gkvqcgBys='),
+('Sabrina', 'Sasso', 'sabri', '65536:YfMm7yak1t58K2f2OMEcrGxQWUwYX2vxp89WRCKWIFI=', 'ristoratore', 'Varese', 'Cibo preferito?', '65536:CsDaks0vQ1Gq7ON0K3u9qg==:7367BCBRQ3+0oyle67GTFtM+obT4oc9SSQTdSYhkzbg=');
