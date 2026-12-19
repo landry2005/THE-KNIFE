@@ -113,7 +113,7 @@ Per compilare e avviare l'applicazione direttamente dal codice sorgente:
 - Visualizzare la valutazione media e il numero di recensioni dei propri locali.
 
 ## Sicurezza
-- **Password Cifrate:** Le password e le risposte di sicurezza vengono cifrate utilizzando l'algoritmo **SHA-256** prima di essere inviate al database.
+- **Password Cifrate:** Le password e le risposte di sicurezza vengono cifrate utilizzando l'algoritmo **PBKDF2-HMAC-SHA256** prima di essere inviate al database.
 - **SQL Injection:** L'accesso al database avviene tramite `PreparedStatement` per prevenire iniezioni SQL.
 
 ## Licenza
