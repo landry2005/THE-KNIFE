@@ -83,7 +83,7 @@ public class LoginView {
                     if (SessionManager.isRistoratore()) {
                         SceneManager.showRistoratore();
                     } else {
-                        SceneManager.showSearch();
+                        SceneManager.showHome(utente.getCittaDomicilio());
                     }
                 }
             });
@@ -105,7 +105,7 @@ public class LoginView {
 
         ospiteButton.setOnAction(event -> {
             SessionManager.logout();
-            SceneManager.showSearch();
+            SceneManager.showHome(null);
         });
 
         recuperaButton.setOnAction(event -> mostraDialogRecuperoPassword(usernameField.getText().trim()));

@@ -159,7 +159,13 @@ public class RistoranteDAO {
         List<Ristorante> lista = new ArrayList<>();
 
         String sql =
-                "SELECT * FROM ristoranti WHERE id_gestore = ?";
+                "SELECT r.*, " +
+                "COALESCE(v.media_stelle, 0) AS media_stelle, " +
+                "COALESCE(v.numero_recensioni, 0) AS numero_recensioni " +
+                "FROM ristoranti r " +
+                "LEFT JOIN vista_valutazioni_ristoranti v ON v.id = r.id " +
+                "WHERE r.id_gestore = ? " +
+                "ORDER BY r.nome";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -169,16 +175,20 @@ public class RistoranteDAO {
             try (ResultSet rs = pstmt.executeQuery()) {
 
                 while (rs.next()) {
-                    lista.add(mappaRiga(rs));
+                    Ristorante ristorante = mappaRiga(rs);
+                    ristorante.setMediaStelle(rs.getDouble("media_stelle"));
+                    ristorante.setNumeroRecensioni(rs.getInt("numero_recensioni"));
+                    lista.add(ristorante);
                 }
             }
 
         } catch (SQLException e) {
-          LOG.log(Level.SEVERE, "Errore SQL ricerca ristoranti per gestore", e);
+            LOG.log(Level.SEVERE, "Errore SQL ricerca ristoranti per gestore", e);
         }
 
         return lista;
     }
+
 
     /**
      * Ricerca avanzata con criteri multipli direttamente sul database.
